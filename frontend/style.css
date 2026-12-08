@@ -1,0 +1,310 @@
+/* General Styles */
+html {
+    background-color: black;
+    height: 100%;
+}
+
+#main,
+#login,
+html,
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    background-color: black;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.header {
+    color: #243447;
+    padding: 20px;
+    text-align: center;
+    font-size: 5em;
+    font-weight: bold;
+}
+
+.about {
+    color: #243447;
+    padding: 20px;
+    text-align: center;
+    font-size: 2em;
+}
+
+.btn-nav-text {
+    color: #644014;
+    font-weight: bold;
+}
+
+.nav-btn {
+    background-color: #A3B18A !important;
+    border-color: #2E294E !important;
+    border-width: 2px !important;
+    border-radius: 10px !important;
+}
+
+.btn-holder {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.nav-btn:hover {
+    background-color: #c1c2ad !important;
+}
+
+.navigation {
+    background-color: #243B35;
+    padding: 20px;
+    text-align: center;
+}
+
+.primary_page {
+    background-color: #F4F1E8;
+    flex: 1;
+}
+
+.primary_page_holder {
+    background-color: #C9C1B6;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Account Page Styles */
+#account_image {
+    display: block;
+    margin: 0 auto;
+    min-width: 200px;
+    min-height: 200px;
+    max-width: 500px;
+    max-height: 800px;
+    height: auto;
+}
+
+.account_image_holder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.info-header {
+    font-weight: bold;
+    font-size: 1.5em;
+    color: #243447;
+}
+
+.info-value {
+    font-weight: bold;
+    font-size: 1.5em;
+    color: #3a6d72;
+}
+
+.btn-account {
+    border-width: 2px !important;
+    border-radius: 18px !important;
+    font-weight: bold;
+    width: 100%;
+}
+
+.btn-account-info {
+    background-color: #518bff !important;
+    border-color: #2E294E !important;
+    color: #644014 !important;
+}
+
+.btn-account-info:hover {
+    background-color: #7dc7ff !important;
+}
+
+.btn-danger {
+    background-color: #e33232 !important;
+    border-color: #2E294E !important;
+    color: #644014 !important;
+    border-width: 2px !important;
+    border-radius: 18px !important;
+    font-weight: bold;
+    width: 100%;
+}
+
+.btn-danger:hover {
+    background-color: #ff0000 !important;
+}
+
+.btn-account-text {
+    color: #000000;
+    font-weight: bold;
+}
+
+/* ===== Redesign layer (added on top of the original styles) ===== */
+:root {
+    --forest: #1B3A2D;
+    --leaf: #2F6B49;
+    --lime: #CBE55A;
+    --tomato: #E4572E;
+    --paper: #F3F6F1;
+    --ink: #17261F;
+    --muted: #5B6B62;
+    --line: #D8E0D5;
+}
+html, body { height: auto; min-height: 100vh; background: var(--paper); font-family: 'DM Sans', system-ui, sans-serif; color: var(--ink); }
+#main, #login { height: auto; min-height: 100vh; background: var(--paper); }
+.primary_page, .primary_page_holder { background: var(--paper); }
+.header, .about { color: var(--forest); }
+.header, .hero-title, .section-title, .card-name, .modal-title { font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; }
+
+/* Navigation */
+.navigation { background: var(--forest); padding: 8px 20px; }
+.navigation .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; --bs-gutter-x: 0; }
+.navigation .col { flex: 0 0 auto; width: auto; padding: 0; }
+.nav-btn { background-color: #E7F0E1 !important; border-color: transparent !important; border-radius: 999px !important; width: auto; padding: 3px 16px; transition: background-color .15s; }
+.nav-btn:hover { background-color: var(--lime) !important; }
+.btn-nav-text { color: var(--forest); font-size: .9rem !important; font-weight: 700; }
+.btn-holder { padding: 0; }
+.btn:focus-visible, .chip:focus-visible, .search-input:focus-visible, .save-btn:focus-visible, .card-open:focus-visible, .price-filter select:focus-visible { outline: 3px solid var(--tomato); outline-offset: 2px; }
+
+/* Home */
+#home { padding: 24px 0 48px; }
+.hero { background: var(--forest); color: #fff; border-radius: 28px; padding: clamp(28px, 5vw, 56px); margin: 0 12px 36px; }
+.hero-title { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 12px; max-width: 14ch; }
+.hero-sub { color: #CFE0D4; font-size: 1.15rem; margin: 0 0 24px; max-width: 46ch; }
+.search-form { display: flex; gap: 8px; background: #fff; border-radius: 999px; padding: 6px; max-width: 640px; }
+.search-input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 10px 18px; font-size: 1.05rem; color: var(--ink); }
+.search-input:focus { outline: none; }
+.search-btn { border: 0; border-radius: 999px; background: var(--lime); color: var(--forest); font-weight: 700; padding: 10px 26px; }
+.search-btn:hover { background: #d9f06b; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin-top: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid #5E8A70; background: transparent; color: #fff; border-radius: 999px; padding: 6px 16px; font-weight: 500; transition: background-color .15s; }
+.chip:hover { background: rgba(255,255,255,.1); }
+.chip.active { background: var(--lime); color: var(--forest); border-color: var(--lime); font-weight: 700; }
+.price-filter { display: flex; align-items: center; gap: 8px; color: #CFE0D4; font-size: .95rem; }
+.price-filter select { border-radius: 10px; border: 0; padding: 6px 10px; background: #fff; color: var(--ink); }
+
+.home-section { margin: 0 12px 36px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; }
+.section-title { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; color: var(--forest); margin: 0 0 14px; }
+.link-btn { border: 0; background: none; color: var(--leaf); font-weight: 700; text-decoration: underline; }
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.recipe-row { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
+.recipe-row .recipe-card { flex: 0 0 230px; scroll-snap-align: start; }
+.empty { color: var(--muted); margin: 0; padding: 18px 20px; border: 1.5px dashed var(--line); border-radius: 16px; width: 100%; }
+
+.recipe-card { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.recipe-card:hover { border-color: var(--leaf); transform: translateY(-2px); }
+.card-open { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 0 0 16px; color: inherit; }
+.card-tile { display: flex; align-items: center; justify-content: center; height: 120px; font-size: 3.4rem; }
+.card-name { display: block; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; margin: 14px 16px 6px; line-height: 1.2; }
+.card-stats { display: block; margin: 0 16px; font-size: .9rem; color: var(--muted); line-height: 1.5; }
+.card-stats b { color: var(--leaf); font-size: 1rem; }
+.save-btn { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); font-size: 1.25rem; line-height: 1; transition: transform .15s; }
+.save-btn:hover { transform: scale(1.1); }
+.save-btn.on { background: var(--tomato); color: #fff; }
+
+.backend-status { margin: 0 12px; font-size: .9rem; color: var(--muted); }
+.backend-status.ok { color: var(--leaf); }
+.backend-status.bad { color: var(--tomato); }
+
+/* Recipe popup */
+.recipe-modal { border-radius: 24px; border: 0; }
+.recipe-modal .modal-title { font-size: 1.6rem; font-weight: 700; color: var(--forest); }
+.recipe-modal .card-stats { margin: 6px 0 0; }
+.recipe-modal h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.15rem; margin-top: 8px; }
+.recipe-modal li { margin-bottom: 6px; line-height: 1.5; }
+.save-btn-lg { border: 2px solid var(--tomato); background: #fff; color: var(--tomato); border-radius: 999px; padding: 8px 22px; font-weight: 700; }
+.save-btn-lg.on { background: var(--tomato); color: #fff; }
+
+/* Login page + other pages pick up the new look */
+#login .primary_page { display: flex; flex-direction: column; justify-content: center; }
+#login .header { font-weight: 800; letter-spacing: -0.03em; font-size: clamp(2.2rem, 6vw, 4rem); }
+.about { font-size: 1.2rem; }
+#user_recipe_holder, #user_recent_holder, #explorer_recipe_holder, #ex_other_holder { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; padding-bottom: 32px; }
+
+@media (max-width: 576px) {
+    .search-form { flex-direction: column; border-radius: 24px; }
+    .search-btn { padding: 12px; }
+    .btn-nav-text { font-size: .8rem !important; }
+    .nav-btn { padding: 3px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+
+/* ===== Round 2: calmer homepage, compact nav, Explorer + Recipes pages ===== */
+.primary_page .header { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.03em; padding: 16px 20px 4px; }
+.primary_page hr { margin: 8px 0 12px; opacity: .15; }
+.primary_page .about { font-size: 1.1rem; padding: 8px 20px 20px; color: var(--muted); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 0 12px 36px; }
+.two-col > .home-section { margin: 0; min-width: 0; }
+.mini-list { display: flex; flex-direction: column; gap: 8px; }
+.mini { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 52px 8px 8px; }
+.mini:hover { border-color: var(--leaf); }
+.mini-open { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left; padding: 0; color: inherit; }
+.mini-tile { flex: 0 0 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.mini-name { display: block; font-weight: 700; line-height: 1.2; }
+.mini-meta { display: block; font-size: .85rem; color: var(--muted); }
+.mini .save-btn { top: 50%; right: 8px; width: 34px; height: 34px; font-size: 1.05rem; border: 1px solid var(--line); transform: translateY(-50%); }
+.mini .save-btn:hover { transform: translateY(-50%) scale(1.1); }
+.mini .save-btn.on { border-color: var(--tomato); }
+
+.explorer-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.explorer-controls input, .explorer-controls select { border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; background: #fff; color: var(--ink); }
+.explorer-controls input { flex: 1 1 240px; }
+.explorer-controls input:focus-visible, .explorer-controls select:focus-visible { outline: 3px solid var(--tomato); outline-offset: 2px; }
+.result-count { color: var(--muted); margin: 0 0 14px; }
+.primary_page .container > .section-title { margin-top: 12px; }
+
+@media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+
+/* Round 3: recipe picked from the homepage */
+.recipe-card.picked { border-color: var(--tomato); box-shadow: 0 0 0 4px rgba(228, 87, 46, .25); }
+
+
+/* Round 4: square cards two-up on the homepage, Explorer "all other recipes" + clear button */
+.recipe-grid.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.two-up .card-tile { height: 84px; font-size: 2.4rem; }
+.two-up .card-name { font-size: 1rem; margin: 10px 12px 4px; }
+.two-up .card-stats { margin: 0 12px; font-size: .8rem; }
+.two-up .card-open { padding-bottom: 12px; }
+.two-up .save-btn { width: 34px; height: 34px; top: 8px; right: 8px; }
+.empty { grid-column: 1 / -1; }
+.ex-clear { border: 2px solid var(--tomato); background: #fff; color: var(--tomato); border-radius: 999px; padding: 8px 18px; font-weight: 700; }
+.ex-clear:hover { background: var(--tomato); color: #fff; }
+.ex-clear:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
+#ex_other_wrap .section-title { margin-top: 28px; }
+
+/* account page cleanup */
+#account .info-header {
+    font-size: 1.2rem;
+    padding: 8px;
+}
+
+#account .info-value {
+    font-size: 1.2rem;
+    padding: 8px;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+#account .btn-account {
+    width: 230px;
+    margin: 4px;
+}
+
+#account_image {
+    max-width: 220px;
+    height: auto;
+}
+
+#guest_login {
+    padding: 20px;
+}
+
+#account {
+    padding-bottom: 30px;
+}

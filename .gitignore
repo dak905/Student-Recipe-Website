@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+db.sqlite3-*
+.secret_key
+.env
+.env.*
+*.pem
+*.key
+staticfiles/
+.DS_Store

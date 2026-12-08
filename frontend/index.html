@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-sounds="true">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Recipe Website</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <!-- Bootstrap UI Sounds -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap-ui-sounds/js/bootstrap-ui-sounds.min.js" defer></script>
+    </head>
+
+    <body>
+        <!-- Login Page -->
+        <div class="container-fluid" id="login">
+            <div class="container-fluid primary_page_holder px-4">
+                <div class="primary_page">
+                    <div class="container header">
+                        Welcome to the Recipe Website
+                    </div>
+                    <hr>
+                    <div class="container about">
+                        Please log in to continue. If you do not have an account, either create a new account or click the Continue as Guest button to continue without an account.
+                    </div>
+                    <div class="container text-center" style="max-width: 450px;">
+
+                        <h3>Login</h3>
+                    
+                        <input type="email" id="login_email"
+                            class="form-control mb-3" placeholder="Email">
+                    
+                        <input type="password" id="login_password"
+                            class="form-control mb-3" placeholder="Password">
+                    
+                        <button class="btn btn-primary nav-btn" onclick="login(false)">
+                            Login
+                        </button>
+                    
+                        <hr>
+                    
+                        <h3>Create Account</h3>
+                    
+                        <input type="text" id="register_first_name"
+                            class="form-control mb-3" placeholder="First Name">
+                    
+                        <input type="text" id="register_last_name"
+                            class="form-control mb-3" placeholder="Last Name">
+                    
+                        <input type="email" id="register_email"
+                            class="form-control mb-3" placeholder="Email">
+                    
+                        <input type="password" id="register_password"
+                            class="form-control mb-3" placeholder="Password">
+                    
+                        <button class="btn btn-primary nav-btn" onclick="createAccount()">
+                            Create Account
+                        </button>
+                    
+                        <p id="login_message" class="mt-3"></p>
+                    
+                        <hr>
+                    
+                        <button class="btn btn-primary nav-btn" onclick="login(true)">
+                            <span class="btn-nav-text fs-4">Continue As Guest</span>
+                        </button>
+                    
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Page -->
+        <div class="container-fluid hidden" id="main">
+
+            <!-- Navbar -->
+            <div class="container-fluid navigation">
+                <div class="row">
+                    <div class="col btn-holder" onclick="home.swap()">
+                        <button class="btn btn-primary nav-btn">
+                            <span class="btn-nav-text fs-1">Home</span>
+                        </button>
+                    </div>
+                    <div class="col btn-holder">
+                        <button class="btn btn-primary nav-btn" onclick="recipe_explorer.swap(); clearExplorer()">
+                            <span class="btn-nav-text fs-1">Explorer</span>
+                        </button>
+                    </div>
+                    <div class="col btn-holder" id="user_recipes_btn_holder">
+                        <button class="btn btn-primary nav-btn" onclick="user_recipes.swap()">
+                            <span class="btn-nav-text fs-1">Recipes</span>
+                        </button>
+                    </div>
+                    <div class="col btn-holder" id="account_btn_holder" onclick="account.swap()">
+                        <button class="btn btn-primary nav-btn">
+                            <span class="btn-nav-text fs-1">Account</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template for the recipes -->
+            <template id="recipe_template">
+                <div class="container recipe_holder">
+                    <div class="row">
+                        <div class="col recipe_image_holder">
+                            <!-- Filled in via function -->
+                            <img src="" alt="Recipe Image" class="recipe_image">
+                        </div>
+                        <div class="col recipe_info_holder">
+                            <h1 class="recipe_name">
+                                <!-- Filled in via function -->
+                            </h1>
+                            <h1 class="recipe_ingredients_header">Ingredients:</h1>
+                            <ul class="recipe_ingredients">
+                                <!-- Filled in via function -->
+                            </ul>
+                            <h1 class="recipe_instructions_header">Instructions:</h1>
+                            <ul class="recipe_instructions">
+                                <!-- Filled in via function -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Holder class for some extra styling -->
+            <div class="container-fluid primary_page_holder px-4">
+
+                <!-- Home page with a small introduction to the web page -->
+                <div class="container-fluid hidden primary_page" id="home">
+                    <section class="hero">
+                        <h1 class="hero-title">Eat well on a student budget.</h1>
+                        <p class="hero-sub">Search cheap recipes, pick a diet goal, and keep the ones you love.</p>
+                        <form class="search-form" id="search_form" role="search">
+                            <input id="search_input" type="search" class="search-input" placeholder="Try rice, chicken, or oats" aria-label="Search recipes by name or ingredient" autocomplete="off">
+                            <button class="search-btn" type="submit">Search</button>
+                        </form>
+                        <div class="filter-row">
+                            <div class="chips" id="goal_chips" role="group" aria-label="Diet goal">
+                                <button type="button" class="chip active" data-goal="all">All goals</button>
+                                <button type="button" class="chip" data-goal="lose">Lose weight</button>
+                                <button type="button" class="chip" data-goal="muscle">Build muscle</button>
+                                <button type="button" class="chip" data-goal="maintain">Maintain</button>
+                            </div>
+                            <label class="price-filter">Max price per serving
+                                <select id="price_filter">
+                                    <option value="any">Any</option>
+                                    <option value="1">Under $1</option>
+                                    <option value="2">Under $2</option>
+                                    <option value="3">Under $3</option>
+                                </select>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="home-section">
+                        <h2 class="section-title">Popular with students</h2>
+                        <div class="recipe-grid" id="featured_grid"></div>
+                    </section>
+
+                    <div class="two-col">
+                        <section class="home-section">
+                            <h2 class="section-title">Saved</h2>
+                            <div class="recipe-grid two-up" id="saved_row"></div>
+                        </section>
+                        <section class="home-section">
+                            <div class="section-head">
+                                <h2 class="section-title">Recently viewed</h2>
+                                <button type="button" class="link-btn" id="clear_recent">Clear</button>
+                            </div>
+                            <div class="recipe-grid two-up" id="recent_row"></div>
+                        </section>
+                    </div>
+
+                    <p class="backend-status" id="backend_status" role="status">Checking backend connection...</p>
+                </div>
+
+                <!-- The recipe search engine where users can look up or be recomended recipes -->
+                <div class="container-fluid hidden primary_page" id="recipe_explorer">
+                    <div class="container header">
+                        Recipe Explorer
+                    </div>
+                    <hr>
+                    <div class="container about">
+                        Here you can search for new recipes to add to your favorites! You can search for recipes by name, ingredients, or even by dietary restrictions.
+                    </div>
+                    <div class="container" id="explorer_controls_wrap">
+                        <div class="explorer-controls">
+                            <input id="ex_search" type="search" placeholder="Search by name or ingredient" aria-label="Search recipes" autocomplete="off">
+                            <select id="ex_goal" aria-label="Diet goal">
+                                <option value="all">All goals</option>
+                                <option value="lose">Lose weight</option>
+                                <option value="muscle">Build muscle</option>
+                                <option value="maintain">Maintain</option>
+                            </select>
+                            <select id="ex_price" aria-label="Max price per serving">
+                                <option value="any">Any price</option>
+                                <option value="1">Under $1</option>
+                                <option value="2">Under $2</option>
+                                <option value="3">Under $3</option>
+                            </select>
+                            <select id="ex_sort" aria-label="Sort recipes">
+                                <option value="price">Cheapest first</option>
+                                <option value="protein">Most protein</option>
+                                <option value="calories">Fewest calories</option>
+                                <option value="minutes">Quickest</option>
+                            </select>
+                            <button type="button" class="ex-clear hidden" id="ex_clear">✕ Clear search</button>
+                        </div>
+                        <p class="result-count" id="ex_count"></p>
+                    </div>
+                    <div class="container" id="explorer_recipe_holder">
+                        <!-- Recipes are loaded here -->
+                    </div>
+                    <div class="container hidden" id="ex_other_wrap">
+                        <h2 class="section-title">All other recipes</h2>
+                        <div id="ex_other_holder"></div>
+                    </div>
+                </div>
+
+                <!-- Where all of the users favorites / liked recipes are stored -->
+                <div class="container-fluid hidden primary_page" id="user_recipes">
+                    <div class="container header">
+                        User Recipes
+                    </div>
+                    <hr>
+                    <div class="container about">
+                        Here you can view all of your favorite recipes! You can also remove recipes from your favorites list if you no longer want them.
+                    </div>
+                    <div class="container">
+                        <h2 class="section-title">Saved</h2>
+                    </div>
+                    <div class="container" id="user_recipe_holder">
+                        <!-- Saved recipes are loaded here -->
+                    </div>
+                    <div class="container">
+                        <h2 class="section-title">Recently viewed</h2>
+                    </div>
+                    <div class="container" id="user_recent_holder">
+                        <!-- Recently viewed recipes are loaded here -->
+                    </div>
+                </div>
+
+                <!-- Information about the users account -->
+                <div class="container-fluid hidden primary_page" id="account">
+                    <div class="container header">
+                        Account
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="container col account_image_holder">
+                            <img src="Default Images/Account_Image_Placeholder.webp" alt="Account Image" id="account_image">
+                        </div>
+                        <div class="container col Personal-Information">
+                            <div class="row">
+                                <div class="col info-header text-end">
+                                    First Name:
+                                </div>
+                                <div class="col info-value" id="first_name">
+                                    ERROR
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col info-header text-end">
+                                    Last Name:
+                                </div>
+                                <div class="col info-value" id="last_name">
+                                    ERROR
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col info-header text-end">
+                                    Email:
+                                </div>
+                                <div class="col info-value" id="email">
+                                    ERROR
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col info-header text-end">
+                                    Password:
+                                </div>
+                                <div class="col info-value" id="password">
+                                    ERROR
+                                </div>
+                            </div>
+                            <br>
+
+                            <div class="text-center hidden" id="guest_login">
+                                <p>You are currently browsing as a guest.</p>
+                            
+                                <button class="btn btn-primary" onclick="location.reload()">
+                                    Login or Create Account
+                                </button>
+                            </div>
+                            
+                            <div class="container" id="account_buttons" style="width: fit-content;">
+                                <div class="row py-1">
+                                    <div class="col info-header text-center">
+                                        <button class="btn btn-primary btn-account btn-account-info" onclick="changePassword()">
+                                            <span class="btn-account-text fs-4">Change Password</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="row py-1">
+                                    <div class="col info-header text-center">
+                                        <button class="btn btn-primary btn-account btn-account-info" onclick="changeEmail()">
+                                            <span class="btn-account-text fs-4">Change Email</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="row py-1">
+                                    <div class="col info-header text-center">
+                                        <button class="btn btn-primary btn-account btn-danger" onclick="deleteAccount()">
+                                            <span class="btn-account-text fs-4">Delete Account</span>
+                                        </button>
+                                        <div class="row py-1">
+                                            <div class="col info-header text-center">
+                                                <button class="btn btn-primary btn-account btn-account-info" onclick="logoutAccount()">
+                                                    <span class="btn-account-text fs-4">Logout</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Recipe detail popup -->
+        <div class="modal fade" id="recipe_modal" tabindex="-1" aria-labelledby="modal_title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content recipe-modal">
+                    <div class="modal-header">
+                        <div>
+                            <h2 class="modal-title" id="modal_title"></h2>
+                            <div class="card-stats" id="modal_stats"></div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <h3>Ingredients</h3>
+                        <ul id="modal_ingredients"></ul>
+                        <h3>Steps</h3>
+                        <ol id="modal_steps"></ol>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="save-btn-lg" id="modal_save"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- password popup -->
+<div class="modal fade" id="password_modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="password_title">Enter Password</h5>
+            </div>
+
+            <div class="modal-body">
+                <input type="password" id="password_input"
+                    class="form-control" placeholder="Password">
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="password_cancel">
+                    Cancel
+                </button>
+
+                <button class="btn btn-primary" id="password_submit">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- Bootstrap script -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        
+        <!-- Custom scripts -->
+        <script src="Account.js"></script>
+        <script src="Page.js"></script>
+        <script src="recipes.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
